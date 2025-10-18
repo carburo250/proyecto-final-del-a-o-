@@ -1,0 +1,788 @@
+/* ==========================================================================
+   CONFIGURACIÓN GLOBAL Y VARIABLES
+   ========================================================================== */
+
+/* Habilita el desplazamiento suave para anclas HTML */
+html {
+    scroll-behavior: smooth; /* Suaviza el scroll al hacer clic en enlaces internos */
+}
+
+/* Variables CSS personalizadas para mantener consistencia en el diseño */
+:root {
+    --primary-color: #8B0000;    /* Rojo corinto - color principal del tema */
+    --secondary-color: #B8860B;  /* Dorado oscuro - color secundario */
+    --accent-color: #DAA520;     /* Dorado - para acentos y elementos destacados */
+    --light-color: #F5F5DC;      /* Beige claro - color de texto principal */
+    --dark-color: #0a0a0a;       /* Negro profundo - para fondos principales */
+    --cyber-blue: #00ffff;       /* Azul cian neón - efectos tecnológicos cyberpunk */
+    --cyber-purple: #ff00ff;     /* Magenta neón - efectos tecnológicos cyberpunk */
+    --shadow: 0 4px 6px rgba(139, 0, 0, 0.3);  /* Sombra predeterminada con tono rojizo */
+    --transition: all 0.3s ease; /* Transición suave para hover y animaciones */
+}
+
+/* ==========================================================================
+   RESET Y ESTILOS BASE
+   ========================================================================== */
+
+/* Reset universal para eliminar estilos por defecto del navegador */
+* {
+    margin: 0;           /* Elimina todos los márgenes por defecto */
+    padding: 0;          /* Elimina todos los paddings por defecto */
+    box-sizing: border-box; /* CRUCIAL: incluye padding y border en el width/height */
+}
+
+/* Estilos base del cuerpo del documento */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente moderna y legible */
+    background: #000000;          /* Fondo negro sólido para máximo contraste */
+    color: var(--light-color);    /* Color de texto usando variable personalizada */
+    line-height: 1.6;             /* Espaciado entre líneas para mejor legibilidad */
+    overflow-x: hidden;           /* Previene el scroll horizontal no deseado */
+    min-height: 100vh;            /* Garantiza que el body ocupe al menos toda la altura de la pantalla */
+    display: flex;                /* Habilita flexbox para layout */
+    flex-direction: column;       /* Dirección columna para footer fijo en la parte inferior */
+}
+
+/* ==========================================================================
+   EFECTOS CYBERPUNK - ANIMACIONES Y FONDOS
+   ========================================================================== */
+
+/* Animación para la línea de escaneo (efecto Matrix) */
+@keyframes scanline {
+    0% {
+        transform: translateY(-100%); /* Comienza arriba, fuera de la pantalla */
+    }
+    100% {
+        transform: translateY(100vh); /* Termina abajo, fuera de la pantalla */
+    }
+}
+
+/* Estilos para la línea de escaneo animada */
+.scanline {
+    position: fixed;      /* Posición fija durante el scroll */
+    top: 0;
+    left: 0;
+    width: 100%;          /* Ocupa todo el ancho de la pantalla */
+    height: 2px;          /* Línea muy fina */
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--cyber-blue) 50%, 
+        transparent 100%);  /* Degradado que crea efecto de desvanecimiento */
+    animation: scanline 3s linear infinite;  /* Animación continua de 3 segundos */
+    z-index: 999;          /* Se coloca por encima de casi todo el contenido */
+    opacity: 0.3;          /* Semi-transparente para no distraer demasiado */
+}
+
+/* Animación para el movimiento del grid de fondo */
+@keyframes gridMove {
+    0% {
+        background-position: 0 0; /* Posición inicial del grid */
+    }
+    100% {
+        background-position: 50px 50px; /* Se mueve una celda completa */
+    }
+}
+
+/* Pseudoelemento para el grid animado de fondo */
+body::before {
+    content: '';           /* Necesario para que el pseudoelemento se muestre */
+    position: fixed;       /* Fondo que no se mueve con el scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(rgba(218, 165, 32, 0.1) 1px, transparent 1px),  /* Líneas horizontales doradas */
+        linear-gradient(90deg, rgba(218, 165, 32, 0.1) 1px, transparent 1px); /* Líneas verticales doradas */
+    background-size: 50px 50px;  /* Tamaño de cada celda del grid */
+    animation: gridMove 20s linear infinite;  /* Movimiento lento y continuo */
+    z-index: -2;           /* Se coloca detrás del contenido principal */
+}
+
+/* Animación para efecto de brillo neón en textos */
+@keyframes cyberGlow {
+    0%, 100% {
+        text-shadow: 
+            0 0 5px var(--accent-color),   /* Brillo interno cercano */
+            0 0 10px var(--accent-color),  /* Brillo medio */
+            0 0 20px var(--accent-color),  /* Brillo externo */
+            0 0 40px var(--primary-color); /* Brillo muy difuminado */
+    }
+    50% {
+        text-shadow: 
+            0 0 10px var(--accent-color),
+            0 0 20px var(--accent-color),
+            0 0 30px var(--accent-color),
+            0 0 60px var(--primary-color); /* Brillo más intenso en el punto medio */
+    }
+}
+
+/* ==========================================================================
+   ENCABEZADO PRINCIPAL Y NAVEGACIÓN
+   ========================================================================== */
+
+/* Estilos para el título principal h1 */
+h1 {
+    text-align: center;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.8);  /* Fondo semi-transparente negro */
+    color: var(--accent-color);       /* Texto en color dorado */
+    margin-bottom: 0;
+    font-size: 3rem;
+    letter-spacing: 4px;              /* Espaciado entre letras estilo tecnológico */
+    text-transform: uppercase;        /* Convierte todo el texto a mayúsculas */
+    position: relative;
+    overflow: hidden;                 /* Esconde el exceso del pseudoelemento */
+    border-bottom: 2px solid var(--accent-color); /* Línea decorativa inferior */
+    font-family: 'Courier New', monospace;  /* Fuente monoespaciada estilo terminal */
+    font-weight: bold;
+    animation: cyberGlow 2s ease-in-out infinite alternate; /* Brillo pulsante continuo */
+}
+
+/* Pseudoelemento para efecto de brillo deslizante en h1 */
+h1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;          /* Comienza fuera del elemento por la izquierda */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(218, 165, 32, 0.2), 
+        transparent);  /* Degradado para efecto de brillo */
+    animation: shimmer 3s infinite;  /* Animación continua del brillo */
+}
+
+/* Animación para el efecto de brillo deslizante */
+@keyframes shimmer {
+    0% { left: -100%; }   /* Comienza completamente a la izquierda */
+    100% { left: 100%; }  /* Termina completamente a la derecha */
+}
+
+/* Estilos para el header principal */
+header {
+    background: linear-gradient(135deg, 
+        rgba(0, 0, 0, 0.95) 0%, 
+        rgba(139, 0, 0, 0.3) 50%,    /* Degradado con toque rojo en el centro */
+        rgba(0, 0, 0, 0.95) 100%);
+    color: var(--light-color);
+    padding: 40px 20px;
+    text-align: center;
+    backdrop-filter: blur(15px);     /* Efecto glassmorphism - desenfoque del fondo */
+    border-bottom: 1px solid var(--accent-color); /* Línea decorativa inferior */
+    position: relative;
+}
+
+/* Pseudoelemento para efecto de brillo en el header */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(90deg, 
+            transparent 0%, 
+            rgba(218, 165, 32, 0.1) 50%, 
+            transparent 100%);  /* Brillo horizontal sutil */
+    pointer-events: none;       /* Permite interactuar con elementos detrás */
+}
+
+/* Contenedor principal del encabezado */
+.encabezado {
+    max-width: 1200px;      /* Ancho máximo para pantallas grandes */
+    margin: 0 auto;         /* Centrado horizontal */
+    position: relative;
+    z-index: 2;             /* Se coloca por encima del pseudoelemento del header */
+}
+
+/* Estilos para la imagen del logo en el encabezado */
+.encabezado img {
+    max-width: 180px;
+    height: auto;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    border: 2px solid var(--accent-color); /* Borde dorado */
+    transition: var(--transition);         /* Transición suave para hover */
+    box-shadow: 
+        0 0 20px rgba(218, 165, 32, 0.6),      /* Sombra exterior dorada */
+        inset 0 0 20px rgba(218, 165, 32, 0.3); /* Sombra interior dorada */
+    animation: cyberFloat 4s ease-in-out infinite;  /* Animación de flotación continua */
+    background: rgba(0, 0, 0, 0.7);  /* Fondo semi-transparente negro */
+    padding: 5px;
+}
+
+/* Animación de flotación para el logo */
+@keyframes cyberFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotateX(0deg); /* Posición y rotación normal */
+        box-shadow: 
+            0 0 20px rgba(218, 165, 32, 0.6),
+            inset 0 0 20px rgba(218, 165, 32, 0.3);
+    }
+    50% { 
+        transform: translateY(-10px) rotateX(5deg); /* Flota hacia arriba y gira */
+        box-shadow: 
+            0 0 30px rgba(218, 165, 32, 0.8),
+            0 0 40px rgba(139, 0, 0, 0.4),        /* Sombra roja adicional */
+            inset 0 0 25px rgba(218, 165, 32, 0.4);
+    }
+}
+
+/* Efectos hover para la imagen del logo */
+.encabezado img:hover {
+    transform: scale(1.1) rotateY(10deg);  /* Agranda y gira en 3D */
+    box-shadow: 
+        0 0 40px rgba(218, 165, 32, 0.9),
+        0 0 60px rgba(139, 0, 0, 0.6),
+        inset 0 0 30px rgba(218, 165, 32, 0.5);
+    filter: hue-rotate(10deg);  /* Cambia ligeramente el tono de color */
+}
+
+/* Estilos para el subtítulo del encabezado */
+.encabezado h2 {
+    margin-bottom: 30px;
+    font-weight: 300;              /* Peso de fuente ligero */
+    font-size: 1.3rem;
+    max-width: 800px;              /* Ancho máximo para mejor legibilidad */
+    margin-left: auto;
+    margin-right: auto;            /* Centrado horizontal */
+    line-height: 1.8;              /* Espaciado entre líneas generoso */
+    color: var(--light-color);
+    text-shadow: 0 0 10px rgba(218, 165, 32, 0.5); /* Sutil efecto de brillo */
+    font-family: 'Courier New', monospace; /* Fuente estilo terminal */
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN
+   ========================================================================== */
+
+/* Contenedor de navegación */
+nav {
+    display: flex;
+    justify-content: center;  /* Centra los enlaces horizontalmente */
+    flex-wrap: wrap;          /* Permite que los enlaces se envuelvan en líneas */
+    gap: 20px;                /* Espacio entre enlaces */
+    margin-top: 30px;
+}
+
+/* Estilos para los enlaces de navegación */
+nav a {
+    color: var(--light-color);
+    text-decoration: none;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, 
+        rgba(139, 0, 0, 0.8) 0%, 
+        rgba(184, 134, 11, 0.8) 100%);  /* Degradado rojo-dorado */
+    border-radius: 5px;
+    transition: var(--transition);      /* Transición suave para efectos hover */
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;         /* Esconde el exceso del pseudoelemento */
+    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4); /* Sombra rojiza */
+    border: 1px solid var(--accent-color); /* Borde dorado */
+    font-family: 'Courier New', monospace; /* Fuente estilo terminal */
+    text-transform: uppercase; /* Texto en mayúsculas */
+    letter-spacing: 1px;      /* Espaciado entre letras */
+}
+
+/* Pseudoelemento para efecto de brillo en enlaces de navegación */
+nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;          /* Comienza fuera del elemento por la izquierda */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(218, 165, 32, 0.4), 
+        transparent);  /* Degradado para efecto de brillo */
+    transition: left 0.6s;  /* Transición suave para el movimiento */
+}
+
+/* Efectos hover para enlaces de navegación */
+nav a:hover {
+    background: linear-gradient(135deg, 
+        var(--accent-color) 0%, 
+        var(--secondary-color) 100%);  /* Invierte colores al hover */
+    transform: translateY(-5px) scale(1.05);  /* Levanta y agranda ligeramente */
+    box-shadow: 
+        0 8px 25px rgba(218, 165, 32, 0.6),
+        0 0 15px rgba(218, 165, 32, 0.4);  /* Sombra más intensa y brillante */
+    color: #000;  /* Texto negro para mejor contraste */
+}
+
+/* Efecto hover para el pseudoelemento de brillo */
+nav a:hover::before {
+    left: 100%;  /* El brillo se desliza completamente a través del elemento */
+}
+
+/* ==========================================================================
+   CONTENIDO PRINCIPAL
+   ========================================================================== */
+
+/* Contenedor principal del contenido */
+main {
+    max-width: 1200px;        /* Ancho máximo para pantallas grandes */
+    margin: 50px auto;        /* Centrado con margen superior e inferior */
+    padding: 0 20px;          /* Padding lateral para dispositivos móviles */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Grid responsive */
+    gap: 35px;                /* Espacio entre elementos del grid */
+    flex: 1;                  /* Ocupa el espacio restante (para footer abajo) */
+}
+
+/* ==========================================================================
+   SECCIONES DE CONTENIDO
+   ========================================================================== */
+
+/* Estilos base para las secciones de contenido */
+section {
+    background: linear-gradient(135deg, 
+        rgba(10, 10, 10, 0.95) 0%, 
+        rgba(30, 30, 30, 0.95) 100%);  /* Degradado oscuro sofisticado */
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 
+        0 8px 32px rgba(139, 0, 0, 0.3),      /* Sombra exterior rojiza */
+        inset 0 1px 0 rgba(218, 165, 32, 0.2); /* Sombra interior dorada sutil */
+    transition: var(--transition);      /* Transición suave para efectos hover */
+    backdrop-filter: blur(10px);        /* Efecto glassmorphism */
+    border: 1px solid rgba(218, 165, 32, 0.3); /* Borde dorado semi-transparente */
+    position: relative;
+    overflow: hidden;         /* Esconde el exceso de pseudoelementos */
+    opacity: 0;              /* Inicialmente invisible para animación */
+    transform: translateY(30px); /* Posición inicial más abajo para animación */
+    animation: fadeInUp 0.8s forwards;  /* Animación de entrada */
+}
+
+/* Retrasos escalonados para animaciones de las secciones */
+section:nth-child(1) { animation-delay: 0.2s; } /* Primera sección */
+section:nth-child(2) { animation-delay: 0.4s; } /* Segunda sección */
+section:nth-child(3) { animation-delay: 0.6s; } /* Tercera sección */
+
+/* Animación de entrada para las secciones */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;             /* Se hace completamente visible */
+        transform: translateY(0); /* Vuelve a su posición normal */
+    }
+}
+
+/* Efectos hover para las secciones */
+section:hover {
+    transform: translateY(-10px) scale(1.02);  /* Levanta y agranda ligeramente */
+    box-shadow: 
+        0 15px 40px rgba(139, 0, 0, 0.5),
+        0 0 30px rgba(218, 165, 32, 0.3),      /* Brillo adicional */
+        inset 0 1px 0 rgba(218, 165, 32, 0.3);
+    border-color: var(--accent-color);  /* Borde más visible */
+}
+
+/* Pseudoelemento para línea decorativa superior en secciones */
+section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        var(--primary-color), 
+        var(--accent-color), 
+        var(--primary-color));  /* Línea con degradado de colores */
+    transform: scaleX(0);       /* Inicialmente invisible */
+    transform-origin: left;     /* Se expande desde la izquierda */
+    transition: transform 0.5s ease; /* Transición suave para la expansión */
+}
+
+/* Efecto hover para la línea decorativa */
+section:hover::before {
+    transform: scaleX(1);       /* La línea se expande completamente */
+}
+
+/* Estilos para los títulos de las secciones */
+section h2 {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;       /* Espacio para la línea decorativa */
+    text-shadow: 0 0 10px rgba(218, 165, 32, 0.5); /* Efecto de brillo */
+    font-family: 'Courier New', monospace; /* Fuente estilo terminal */
+    font-weight: bold;
+    text-transform: uppercase;  /* Texto en mayúsculas */
+    letter-spacing: 2px;        /* Espaciado entre letras */
+}
+
+/* Pseudoelemento para línea decorativa bajo los títulos de sección */
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);  /* Centrado perfecto */
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--accent-color), 
+        transparent);  /* Línea que se desvanece en los extremos */
+    border-radius: 2px;
+}
+
+/* Estilos para párrafos en secciones */
+section p {
+    margin-bottom: 25px;
+    text-align: center;
+    color: #E8E8E8;            /* Color gris claro para mejor legibilidad */
+    line-height: 1.7;          /* Espaciado entre líneas generoso */
+    font-family: 'Courier New', monospace; /* Fuente estilo terminal */
+    font-size: 1rem;
+}
+
+/* Estilos para imágenes en secciones */
+section img {
+    max-width: 100%;           /* Responsive - nunca más ancha que su contenedor */
+    height: auto;              /* Mantiene la proporción aspect ratio */
+    border-radius: 8px;
+    transition: var(--transition); /* Transición suave para efectos hover */
+    display: block;
+    margin: 0 auto;            /* Centrado horizontal */
+    box-shadow: 
+        0 5px 20px rgba(0, 0, 0, 0.6),
+        0 0 15px rgba(218, 165, 32, 0.2);  /* Sombra con efecto glow */
+    border: 1px solid rgba(218, 165, 32, 0.3); /* Borde dorado sutil */
+}
+
+/* Contenedor para enlaces que contienen imágenes */
+section a {
+    display: block;
+    overflow: hidden;          /* Esconde el exceso al hacer hover */
+    border-radius: 8px;        /* Radio de borde coherente con la imagen */
+}
+
+/* Efectos hover para imágenes dentro de enlaces */
+section a:hover img {
+    transform: scale(1.08);    /* Zoom suave del 8% */
+    box-shadow: 
+        0 10px 30px rgba(218, 165, 32, 0.4),
+        0 0 25px rgba(139, 0, 0, 0.4);  /* Sombras más intensas */
+    filter: brightness(1.2) contrast(1.1);  /* Mejora visual de brillo y contraste */
+}
+
+/* ==========================================================================
+   SISTEMA DE PARTÍCULAS CYBERPUNK
+   ========================================================================== */
+
+/* Contenedor principal de partículas */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;          /* Se coloca detrás de todo el contenido */
+    overflow: hidden;     /* Esconde partículas que salgan de los límites */
+}
+
+/* Estilos base para partículas individuales */
+.particle {
+    position: absolute;
+    border-radius: 50%;   /* Forma circular perfecta */
+    animation: cyberFloatParticle 12s infinite linear; /* Animación continua */
+}
+
+/* Partículas doradas (elementos impares) */
+.particle:nth-child(odd) {
+    background: rgba(218, 165, 32, 0.5);  /* Fondo dorado semi-transparente */
+    box-shadow: 0 0 10px rgba(218, 165, 32, 0.7); /* Sombra dorada */
+}
+
+/* Partículas rojas (elementos pares) */
+.particle:nth-child(even) {
+    background: rgba(139, 0, 0, 0.5);     /* Fondo rojo semi-transparente */
+    box-shadow: 0 0 10px rgba(139, 0, 0, 0.7); /* Sombra roja */
+}
+
+/* Animación para el movimiento de partículas */
+@keyframes cyberFloatParticle {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.3);
+        opacity: 0;  /* Comienza abajo, pequeña, sin rotar e invisible */
+    }
+    10% {
+        opacity: 0.8;  /* Rápidamente se hace visible */
+    }
+    90% {
+        opacity: 0.8;  /* Mantiene visibilidad la mayor parte del tiempo */
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg) scale(1);
+        opacity: 0;  /* Termina arriba, gira completamente, crece y desaparece */
+    }
+}
+
+/* ==========================================================================
+   EFECTOS DE BRILLO ADICIONALES
+   ========================================================================== */
+
+/* Clase base para efectos de brillo */
+.cyber-glow {
+    position: fixed;
+    pointer-events: none;  /* No interfiere con clics del usuario */
+    z-index: -1;           /* Se coloca detrás del contenido */
+}
+
+/* Primer efecto de brillo (superior izquierda) */
+.glow-1 {
+    top: 20%;
+    left: 10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(218, 165, 32, 0.1) 0%, transparent 70%);
+    animation: pulseGlow 4s ease-in-out infinite alternate; /* Pulsación continua */
+}
+
+/* Segundo efecto de brillo (inferior derecha) */
+.glow-2 {
+    bottom: 10%;
+    right: 15%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(139, 0, 0, 0.08) 0%, transparent 70%);
+    animation: pulseGlow 5s ease-in-out infinite alternate-reverse; /* Pulsación inversa */
+}
+
+/* Animación de pulsación para efectos de brillo */
+@keyframes pulseGlow {
+    0% {
+        opacity: 0.3;
+        transform: scale(1);  /* Tamaño normal, semi-transparente */
+    }
+    100% {
+        opacity: 0.7;
+        transform: scale(1.2);  /* Crece y se hace más visible */
+    }
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE - TABLETS Y MÓVILES
+   ========================================================================== */
+
+/* Media query para tablets y móviles grandes (≤ 768px) */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;        /* Tamaño de fuente más pequeño */
+        padding: 20px 15px;     /* Padding reducido */
+        letter-spacing: 2px;    /* Espaciado entre letras reducido */
+    }
+    
+    .encabezado h2 {
+        font-size: 1.1rem;      /* Tamaño de fuente más pequeño para subtítulo */
+    }
+    
+    nav {
+        flex-direction: column;  /* Navegación en columna vertical */
+        align-items: center;     /* Centra los elementos */
+    }
+    
+    nav a {
+        width: 90%;             /* Enlaces más anchos */
+        text-align: center;     /* Texto centrado */
+        padding: 12px 20px;     /* Padding ajustado */
+    }
+    
+    main {
+        grid-template-columns: 1fr;  /* Una sola columna */
+        gap: 25px;              /* Espacio reducido entre elementos */
+        margin: 30px auto;      /* Margen ajustado */
+    }
+    
+    section {
+        padding: 20px;          /* Padding reducido en secciones */
+    }
+    
+    .encabezado img {
+        max-width: 140px;       /* Logo más pequeño */
+    }
+}
+
+/* ==========================================================================
+   FOOTER CYBERPUNK - ESTRUCTURA COMPLETA
+   ========================================================================== */
+
+/* Variables específicas para el footer (duplicadas por si se usa por separado) */
+:root {
+    --primary-color: #8B0000;    /* Rojo corinto */
+    --secondary-color: #B8860B;  /* Dorado oscuro */
+    --accent-color: #DAA520;     /* Dorado */
+    --light-color: #F5F5DC;      /* Beige claro */
+    --dark-color: #0a0a0a;       /* Negro más profundo */
+    --cyber-blue: #00ffff;       /* Azul cian para efecto cyber */
+    --cyber-purple: #ff00ff;     /* Magenta para efecto cyber */
+    --shadow: 0 4px 6px rgba(139, 0, 0, 0.3);
+    --transition: all 0.3s ease;
+}
+
+/* Reset y configuración base para el footer */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000000;
+    color: var(--light-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;  /* Layout flex para footer fijo */
+}
+
+main {
+    flex: 1;  /* Ocupa el espacio disponible, empujando el footer abajo */
+    padding: 2rem;
+}
+
+/* Estilos principales del footer */
+footer {
+    background: linear-gradient(135deg, 
+        rgba(10, 10, 10, 0.95) 0%, 
+        rgba(30, 30, 30, 0.95) 100%);  /* Degradado oscuro elegante */
+    color: var(--light-color);
+    padding: 40px 0 0;      /* 40px arriba, 0 abajo (el padding inferior lo da barra-footer) */
+    backdrop-filter: blur(10px);        /* Efecto glassmorphism */
+    border-top: 1px solid rgba(218, 165, 32, 0.3); /* Línea decorativa superior */
+    position: relative;
+    overflow: hidden;       /* Esconde efectos que salgan de los límites */
+}
+
+/* Línea decorativa superior del footer */
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        var(--primary-color), 
+        var(--accent-color), 
+        var(--primary-color));  /* Línea con degradado de colores */
+}
+
+/* Contenedor principal del footer */
+.container {
+    width: 90%;             /* Ancho del 90% para márgenes laterales */
+    max-width: 1200px;      /* Ancho máximo para pantallas grandes */
+    margin: 0 auto;         /* Centrado horizontal */
+}
+
+/* Fila para organización de columnas */
+.row {
+    display: flex;
+    flex-wrap: wrap;        /* Permite que las columnas se envuelvan */
+    justify-content: space-between;  /* Distribuye el espacio entre columnas */
+}
+
+/* Estilos base para columnas */
+.columna {
+    padding: 0 15px;        /* Padding lateral */
+    margin-bottom: 30px;    /* Margen inferior */
+    opacity: 0;             /* Inicialmente invisible para animación */
+    transform: translateY(20px); /* Posición inicial para animación */
+    animation: fadeInUp 0.8s forwards; /* Animación de entrada */
+}
+
+/* Retrasos escalonados para animaciones de columnas */
+.columna:nth-child(1) { animation-delay: 0.1s; }
+.columna:nth-child(2) { animation-delay: 0.2s; }
+.columna:nth-child(3) { animation-delay: 0.3s; }
+.columna:nth-child(4) { animation-delay: 0.4s; }
+
+/* Animación de entrada para columnas */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;         /* Se hace completamente visible */
+        transform: translateY(0); /* Vuelve a posición normal */
+    }
+}
+
+/* Columnas de 25% de ancho (4 columnas en desktop) */
+.columna-25 {
+    width: 25%;
+}
+
+/* Estilos para títulos dentro del footer */
+footer h3 {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    position: relative;
+    padding-bottom: 10px;   /* Espacio para la línea decorativa */
+    text-shadow: 0 0 10px rgba(218, 165, 32, 0.5); /* Efecto de brillo */
+    font-family: 'Courier New', monospace; /* Fuente estilo terminal */
+    font-weight: bold;
+    text-transform: uppercase;  /* Texto en mayúsculas */
+    letter-spacing: 1px;    /* Espaciado entre letras */
+}
+
+/* Línea decorativa bajo los títulos del footer */
+footer h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        var(--accent-color), 
+        transparent);  /* Línea que se desvanece hacia la derecha */
+    border-radius: 2px;
+}
+
+/* Estilos para párrafos y elementos de lista en footer */
+footer p, footer li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;     /* Tamaño de fuente ligeramente más pequeño */
+    color: #E8E8E8;         /* Color gris claro para mejor legibilidad */
+    font-family: 'Courier New', monospace; /* Fuente estilo terminal */
+}
+
+/* Elimina estilos por defecto de listas */
+footer ul {
+    list-style: none;
+}
+
+/* Estilos para enlaces en el footer */
+footer a {
+    color: #bdc3c7;         /* Color gris plateado */
+    text-decoration: none;
+    transition: var(--transition); /* Transición suave para efectos hover */
+    position: relative;
+    padding-left: 15px;     /* Espacio para el pseudoelemento */
+}
+
+/* Pseudoelemento tipo ">" para enlaces (estilo terminal) */
+footer a::before {
+    content: '>';           /* Símbolo de terminal/prompt */
+    position: absolute;
+    left: 0;
+    color: var(--accent-color); /* Color dorado */
+    transition: var(--transition); /* Transición suave */
+}
+
+/* Efectos hover para enlaces del footer */
+footer a:hover {
+    color: var(--accent-color); /* Cambia a color dorado */
+    text-shadow: 0 0 8px rgba(218, 165, 32, 0.7); /* Efecto de brillo */
+    padding-left: 20px;     /* Se desplaza a la derecha */
+}
+
+/* Efectos hover para el pseudoelemento ">" */
+footer a:hover::before {
+    color: var(--cyber-blue);  /* Cambia a azul cyber */
+    text-shadow: 0 0 5px var(--cyber-blue); /* Brillo azul */
+}

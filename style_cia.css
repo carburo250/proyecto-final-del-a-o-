@@ -1,0 +1,607 @@
+html {
+    scroll-behavior: smooth;
+}
+/* Variables CSS */
+        :root {
+            --primary-color: #8B0000; /* Rojo corinto */
+            --secondary-color: #B8860B; /* Dorado oscuro */
+            --accent-color: #DAA520; /* Dorado */
+            --light-color: #F5F5DC; /* Beige claro */
+            --dark-color: #0a0a0a; /* Negro más profundo */
+            --cyber-blue: #00ffff; /* Azul cian para efecto cyber */
+            --cyber-purple: #ff00ff; /* Magenta para efecto cyber */
+            --shadow: 0 4px 6px rgba(139, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            color: var(--light-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Efecto de escaneo cyber */
+        @keyframes scanline {
+            0% {
+                transform: translateY(-100%);
+            }
+            100% {
+                transform: translateY(100vh);
+            }
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--cyber-blue) 50%, 
+                transparent 100%);
+            animation: scanline 3s linear infinite;
+            z-index: 999;
+            opacity: 0.3;
+        }
+
+        /* Animación de fondo con grid cyber */
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(218, 165, 32, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(218, 165, 32, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: -2;
+        }
+
+        /* Efecto de brillo cyber dorado */
+        @keyframes cyberGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 5px var(--accent-color),
+                    0 0 10px var(--accent-color),
+                    0 0 20px var(--accent-color),
+                    0 0 40px var(--primary-color);
+            }
+            50% {
+                text-shadow: 
+                    0 0 10px var(--accent-color),
+                    0 0 20px var(--accent-color),
+                    0 0 30px var(--accent-color),
+                    0 0 60px var(--primary-color);
+            }
+        }
+
+        /* Encabezado principal estilo CYBER */
+        h1 {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--accent-color);
+            margin-bottom: 0;
+            font-size: 3rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid var(--accent-color);
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            animation: cyberGlow 2s ease-in-out infinite alternate;
+        }
+
+        h1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(218, 165, 32, 0.2), 
+                transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Secciones cyber */
+        section {
+            background: linear-gradient(135deg, 
+                rgba(10, 10, 10, 0.95) 0%, 
+                rgba(30, 30, 30, 0.95) 100%);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 
+                0 8px 32px rgba(139, 0, 0, 0.3),
+                inset 0 1px 0 rgba(218, 165, 32, 0.2);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(218, 165, 32, 0.3);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+            margin-bottom: 30px;
+        }
+
+        section:nth-child(1) { animation-delay: 0.2s; }
+        section:nth-child(2) { animation-delay: 0.4s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 15px 40px rgba(139, 0, 0, 0.5),
+                0 0 30px rgba(218, 165, 32, 0.3),
+                inset 0 1px 0 rgba(218, 165, 32, 0.3);
+            border-color: var(--accent-color);
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                var(--primary-color), 
+                var(--accent-color), 
+                var(--primary-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        section:hover::before {
+            transform: scaleX(1);
+        }
+
+        section p {
+            margin-bottom: 25px;
+            text-align: left;
+            color: #E8E8E8;
+            line-height: 1.7;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+        }
+
+        section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: block;
+            margin: 0 auto;
+            box-shadow: 
+                0 5px 20px rgba(0, 0, 0, 0.6),
+                0 0 15px rgba(218, 165, 32, 0.2);
+            border: 1px solid rgba(218, 165, 32, 0.3);
+        }
+
+        section a {
+            display: block;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        section a:hover img {
+            transform: scale(1.08);
+            box-shadow: 
+                0 10px 30px rgba(218, 165, 32, 0.4),
+                0 0 25px rgba(139, 0, 0, 0.4);
+            filter: brightness(1.2) contrast(1.1);
+        }
+
+        /* Estilos específicos para las secciones con contenido a la par */
+        .creador, .definicion, .Funcion, .aplicacion {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .creador img, .definicion img, .Funcion img, .aplicacion img {
+            max-width: 300px;
+            flex-shrink: 0;
+        }
+
+        .creador p, .definicion p, .Funcion p, .aplicacion p {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* ============ ESTILOS DEL FOOTER CYBER ============ */
+        footer {
+            background: linear-gradient(135deg, 
+                rgba(10, 10, 10, 0.95) 0%, 
+                rgba(30, 30, 30, 0.95) 100%);
+            color: var(--light-color);
+            padding: 40px 0 0;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(218, 165, 32, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                var(--primary-color), 
+                var(--accent-color), 
+                var(--primary-color));
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .columna {
+            padding: 0 15px;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        .columna:nth-child(1) { animation-delay: 0.1s; }
+        .columna:nth-child(2) { animation-delay: 0.2s; }
+        .columna:nth-child(3) { animation-delay: 0.3s; }
+        .columna:nth-child(4) { animation-delay: 0.4s; }
+
+        .columna-25 {
+            width: 25%;
+        }
+
+        footer h3 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+            text-shadow: 0 0 10px rgba(218, 165, 32, 0.5);
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                var(--accent-color), 
+                transparent);
+            border-radius: 2px;
+        }
+
+        footer p, footer li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #E8E8E8;
+            font-family: 'Courier New', monospace;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            padding-left: 15px;
+        }
+
+        footer a::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 8px rgba(218, 165, 32, 0.7);
+            padding-left: 20px;
+        }
+
+        footer a:hover::before {
+            color: var(--cyber-blue);
+            text-shadow: 0 0 5px var(--cyber-blue);
+        }
+
+        /* Estilos para las redes sociales */
+        .redes-sociales {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .redes-sociales a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 5px;
+            transition: var(--transition);
+            border: 1px solid rgba(218, 165, 32, 0.3);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .redes-sociales a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(218, 165, 32, 0.3), 
+                transparent);
+            transition: left 0.6s;
+        }
+
+        .redes-sociales a:hover {
+            background: rgba(218, 165, 32, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 
+                0 5px 15px rgba(218, 165, 32, 0.4),
+                0 0 10px rgba(218, 165, 32, 0.3);
+            border-color: var(--accent-color);
+        }
+
+        .redes-sociales a:hover::before {
+            left: 100%;
+        }
+
+        .redes-sociales img {
+            width: 24px;
+            height: 24px;
+            filter: sepia(1) saturate(3) hue-rotate(10deg);
+            transition: var(--transition);
+        }
+
+        .redes-sociales a:hover img {
+            filter: brightness(1.5) sepia(1) saturate(4) hue-rotate(10deg);
+            transform: scale(1.2);
+        }
+
+        .barra-footer {
+            background: linear-gradient(90deg, 
+                rgba(139, 0, 0, 0.8) 0%, 
+                rgba(184, 134, 11, 0.8) 100%);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            color: var(--light-color);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .barra-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(218, 165, 32, 0.2), 
+                transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        /* Estilos para los enlaces de contacto */
+        .contacto li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contacto i {
+            color: var(--accent-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Efecto de partículas cyber doradas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: cyberFloatParticle 12s infinite linear;
+        }
+
+        .particle:nth-child(odd) {
+            background: rgba(218, 165, 32, 0.5);
+            box-shadow: 0 0 10px rgba(218, 165, 32, 0.7);
+        }
+
+        .particle:nth-child(even) {
+            background: rgba(139, 0, 0, 0.5);
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.7);
+        }
+
+        @keyframes cyberFloatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.3);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Efectos de brillo cyber adicionales */
+        .cyber-glow {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glow-1 {
+            top: 20%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(218, 165, 32, 0.1) 0%, transparent 70%);
+            animation: pulseGlow 4s ease-in-out infinite alternate;
+        }
+
+        .glow-2 {
+            bottom: 10%;
+            right: 15%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 0, 0, 0.08) 0%, transparent 70%);
+            animation: pulseGlow 5s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0.7;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .columna-25 {
+                width: 50%;
+            }
+            
+            .creador, .definicion, .Funcion, .aplicacion {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .creador img, .definicion img, .Funcion img, .aplicacion img {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .columna-25 {
+                width: 100%;
+            }
+            
+            .redes-sociales {
+                justify-content: center;
+            }
+            
+            footer h3 {
+                text-align: center;
+            }
+            
+            footer h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            h1 {
+                font-size: 2rem;
+                padding: 20px 15px;
+                letter-spacing: 2px;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
